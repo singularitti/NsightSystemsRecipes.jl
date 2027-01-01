@@ -1,0 +1,10 @@
+*.jl.*.cov
+*.jl.cov
+*.jl.mem
+/Manifest*.toml
+/docs/
+!/docs/
+/docs/Manifest*.toml
+/docs/build/
+/docs/src/lib/
+!/docs/src/lib/
