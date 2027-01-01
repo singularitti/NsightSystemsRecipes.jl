@@ -1,9 +1,15 @@
 [deps]
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+NsightSystems = "48703650-a05b-4a48-928f-989875de1d11"
 NsightSystemsRecipes = "54dd3e78-8e23-4c71-8e61-09402d8b318e"
+Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 
 [sources]
+NsightSystems = {path = "../../NsightSystems"}
 NsightSystemsRecipes = {path = ".."}
 
 [compat]
 Documenter = "1.20.0"
+Plots = "1.41.11"
+Unitful = "1.29.0"

@@ -17,22 +17,23 @@ This repository was created and is maintained by
 
 ## Package features
 
+Which CUDA kernels ran at the same time? How much of each interval did
+they occupy? [NsightSystems.jl](https://github.com/singularitti/NsightSystems.jl) reads
+exports and computes the activity tables. NsightSystemsRecipes.jl turns
+them into timelines, step plots and heat maps.
 
+- [Choosing a plot](@ref) connects each question to the required tables.
+- [Plotting examples](@ref) shows how to plot overlapping kernels,
+  CPU activity and sampled GPU counters, then save a figure.
+- [Public API](@ref) lists the plotting functions and their `!` variants.
 
 ## Installation
 
-Once registered, the package can be installed with the Julia package manager.
-From [the Julia REPL](https://docs.julialang.org/en/v1/stdlib/REPL/), type `]` to enter
-the [Pkg mode](https://docs.julialang.org/en/v1/stdlib/REPL/#Pkg-mode) and run:
+See the [Installation Guide](@ref) to install both packages and Plots.jl.
+Load them together before running the examples.
 
-```julia-repl
-pkg> add NsightSystemsRecipes
-```
-
-Or, equivalently, via [`Pkg.jl`](https://pkgdocs.julialang.org/v1/):
-
-```@repl
-import Pkg; Pkg.add("NsightSystemsRecipes")
+```julia
+using NsightSystems, NsightSystemsRecipes, Plots
 ```
 
 ## Documentation
@@ -59,6 +60,7 @@ a few guidelines that should be followed when opening pull requests and contribu
 ```@contents
 Pages = [
     "man/installation.md",
+    "man/examples.md",
     "man/troubleshooting.md",
     "developers/contributing.md",
     "developers/style-guide.md",

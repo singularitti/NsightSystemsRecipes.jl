@@ -63,7 +63,8 @@ brew install --cask julia
 
 ### Which version should I pick?
 
-You can install the current stable release or the long-term support (LTS) release.
+NsightSystemsRecipes requires Julia 1.10.10 or later. You can install the
+current stable release or a supported long-term support (LTS) release.
 
 - The current stable release is the latest release of Julia. It has access to
   newer features and may be faster.
@@ -87,43 +88,37 @@ Julia supports multiple operating systems and CPU architectures. Check
 installed on your machine. For Mac computers with M-series processors, use the
 native Apple silicon version of Julia.
 
-## Install the package
+## Install both packages
 
-The following installation steps assume that NsightSystemsRecipes is registered and use macOS as the standard platform:
+Start Julia with `julia --project=.` in your working directory. Press `]`
+to enter the package manager. To install the development versions from
+GitHub, add both repositories in one command.
 
-1. Open the Terminal app, and type `julia` to start an interactive session (known as the
-   [REPL](https://docs.julialang.org/en/v1/stdlib/REPL/)).
-
-2. Run the following commands and wait for them to finish:
-
-   ```julia-repl
-   julia> using Pkg
-
-   julia> Pkg.update()
-
-   julia> Pkg.add("NsightSystemsRecipes")
-   ```
-
-3. Run
-
-   ```julia-repl
-   julia> using NsightSystemsRecipes
-   ```
-
-   and have fun!
-
-4. Please keep the Julia session active while using it. Restarting the session may take some time.
-
-If you want to install the latest in-development (probably buggy)
-version of NsightSystemsRecipes, type
-
-```@repl
-using Pkg
-Pkg.update()
-pkg"add https://github.com/singularitti/NsightSystemsRecipes.jl"
+```julia-repl
+pkg> add https://github.com/singularitti/NsightSystems.jl https://github.com/singularitti/NsightSystemsRecipes.jl Plots
 ```
 
-in the second step above.
+For local checkouts, run the following instead from the parent directory
+of `NsightSystems` and `NsightSystemsRecipes`.
+
+```julia-repl
+pkg> develop ./NsightSystems ./NsightSystemsRecipes
+pkg> add Plots
+```
+
+Add `Unitful` for the time windows in [Plotting examples](@ref).
+Add `SQLite` if you plan to read SQLite exports.
+
+```julia-repl
+pkg> add Unitful SQLite
+```
+
+Press Backspace to return to the Julia REPL. Load NsightSystems.jl for
+analysis, NsightSystemsRecipes.jl for the recipes and Plots.jl for rendering.
+
+```julia
+using NsightSystems, NsightSystemsRecipes, Plots
+```
 
 ## Update the package
 

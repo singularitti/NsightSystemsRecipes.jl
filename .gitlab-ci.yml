@@ -1,5 +1,6 @@
 .script:
   script:
+    - julia --project=. ci/prepare.jl
     - |
       julia --project=@. -e '
         using Pkg

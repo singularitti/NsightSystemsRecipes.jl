@@ -52,6 +52,8 @@ jobs:
           version: ${{ matrix.version }}
           arch: ${{ runner.os == 'macOS' && 'default' || matrix.arch }}
       - uses: julia-actions/cache@v3
+      - name: Install NsightSystems
+        run: julia --project=. ci/prepare.jl
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
         with:
@@ -89,6 +91,8 @@ jobs:
         with:
           version: '1'
       - uses: julia-actions/cache@v3
+      - name: Install NsightSystems
+        run: julia --project=. ci/prepare.jl
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-docdeploy@v1
         env:
@@ -99,5 +103,10 @@ jobs:
         run: |
           using Documenter: DocMeta, doctest
           using NsightSystemsRecipes
-          DocMeta.setdocmeta!(NsightSystemsRecipes, :DocTestSetup, :(using NsightSystemsRecipes); recursive=true)
+          DocMeta.setdocmeta!(
+              NsightSystemsRecipes,
+              :DocTestSetup,
+              :(using NsightSystems, NsightSystemsRecipes, Plots);
+              recursive=true,
+          )
           doctest(NsightSystemsRecipes)

@@ -98,7 +98,9 @@ NsightSystemsRecipes under your GitHub account.
 
 ### Step 3: install NsightSystemsRecipes locally
 
-As in the [Installation Guide](@ref), open the Julia REPL and run:
+Follow the [Installation Guide](@ref) to put both packages in your project.
+If your registry contains NsightSystemsRecipes, you can also develop it by name
+after adding NsightSystems.
 
 ```@repl
 using Pkg
@@ -114,14 +116,23 @@ environment variable. If you're on
 Windows, this will be `C:\\Users\\<my_name>\\.julia\\dev\\NsightSystemsRecipes`.
 In the following text, we will call it `PKGROOT`.
 
-Go to `PKGROOT`, start a new Julia session with the project activated, and run
+Keep the two checkouts side by side as `NsightSystems` and
+`NsightSystemsRecipes`. The package and documentation projects use these
+relative paths. Start Julia with `julia --project=.` from `PKGROOT`.
+On Julia 1.10, or if your analysis checkout is elsewhere, specify its
+location explicitly. For sibling checkouts, run
+
+```julia
+using Pkg
+Pkg.develop(path="../NsightSystems")
+```
+
+Instantiate the project before running the tests.
 
 ```@repl
 using Pkg
 Pkg.instantiate()
 ```
-
-to instantiate the project.
 
 ### Step 4: check out a new branch
 
@@ -189,8 +200,8 @@ julia> Pkg.test()
 
 ### Step 6b: test your documentation changes
 
-Open Julia and run the following commands. In the last line, use
-`include("make.jl")` because you are already in the `docs` directory.
+To test the documentation against both local checkouts, start Julia
+and run the following commands from the recipes documentation directory.
 
 ```julia-repl
 julia> cd(joinpath(DEPOT_PATH[1], "dev", "NsightSystemsRecipes", "docs"))
@@ -200,7 +211,11 @@ julia> using Pkg
 julia> Pkg.activate(".")
   Activating new project at `~/.julia/dev/NsightSystemsRecipes/docs`
 
-julia> include("src/make.jl")
+julia> Pkg.develop([Pkg.PackageSpec(path="../../NsightSystems"), Pkg.PackageSpec(path="..")])
+
+julia> Pkg.instantiate()
+
+julia> include("make.jl")
 ```
 
 After a while, a folder `PKGROOT/docs/build` will appear. Open

@@ -13,6 +13,55 @@ If you have additional tips, please either
 [report an issue](https://github.com/singularitti/NsightSystemsRecipes.jl/issues/new) or
 [submit a pull request](https://github.com/singularitti/NsightSystemsRecipes.jl/compare) with suggestions.
 
+## A plotting function is undefined
+
+Load the report reader, the recipes and a plotting package together.
+
+```julia
+using NsightSystems, NsightSystemsRecipes, Plots
+```
+
+If Julia reports conflicting exports, check that both packages are up
+to date. Earlier development versions of NsightSystems.jl defined the
+plotting functions themselves. Restart Julia after switching versions.
+
+## A capture has no timeline
+
+Export a native `.nsys-rep` or `.qdrep` capture to SQLite first. Load
+SQLite.jl before opening the file with `Report("capture.sqlite")`.
+Inspect `propertynames(report.tables)` to see which activities were
+recorded. Check that `gpu_trace(report)` contains an operation of positive
+duration in the chosen `window`. See [Choosing a plot](@ref).
+
+## The GPU utilization plot is empty
+
+First try `samples = gpu_metrics(report)`. If `samples` is empty, there
+are no resolved hardware samples. You can still use [`gputimeutilplot`](@ref)
+when the report contains CUDA kernels.
+
+If you have samples, use `unique(r.metric for r in samples)` to inspect
+the recorded names. [`gpuutilplot`](@ref) displays a subset of counters.
+Check that the selected time window includes samples for those counters.
+To obtain statistics for every counter, use `gpu_metric_summary(report)`.
+
+## The plot has blank intervals
+
+An empty interval may indicate a gap in the recording. For CPU activity,
+compare `observed_time` with `duration`. For hardware counters, choose fewer
+bins if the sampling interval is longer than the bin width. See
+[CPU scheduling](@ref).
+
+When you pass computed rows to a plot, choose `bins` and `window` in the
+analysis call. For example, the following calls use the same bins.
+
+```julia
+using NsightSystems, NsightSystemsRecipes, Plots
+
+cpuutilplot(report; bins=50)
+cpu = cpu_utilization(report; bins=50)
+cpuutilplot(cpu)
+```
+
 ## Cannot find the Julia executable
 
 Ensure that Julia is installed in your environment. Please download the latest

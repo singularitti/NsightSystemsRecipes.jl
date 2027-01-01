@@ -1,7 +1,14 @@
 using NsightSystemsRecipes
 using Documenter
 
-DocMeta.setdocmeta!(NsightSystemsRecipes, :DocTestSetup, :(using NsightSystemsRecipes); recursive=true)
+get!(ENV, "GKSwstype", "100")
+
+DocMeta.setdocmeta!(
+    NsightSystemsRecipes,
+    :DocTestSetup,
+    :(using NsightSystems, NsightSystemsRecipes, Plots);
+    recursive=true,
+)
 
 makedocs(;
     modules=[NsightSystemsRecipes],
@@ -15,6 +22,7 @@ makedocs(;
         "Home" => "index.md",
         "Manual" => [
             "Installation Guide" => "man/installation.md",
+            "Plotting examples" => "man/examples.md",
             "Troubleshooting" => "man/troubleshooting.md",
         ],
         "Reference" => ["Public API" => "lib/public.md", "Internals" => "lib/internals.md"],
